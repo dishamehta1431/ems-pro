@@ -7,7 +7,7 @@ const registerSchema = z.object({
     .trim(),
   empID: z.string().min(1, { message: "emp id should be greater than 0" }),
   email: z.email({ message: "enter valid email id" }).trim(),
-  designation: z.enum(["HR", "Employee", "Manger", "CEO"]).default("Employee"),
+  designation: z.enum(["HR", "Employee", "Manager", "CEO"]).default("Employee"),
   salary: z
     .number()
     .min(1000, { message: "salary should be greater than 1000" }),

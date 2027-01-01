@@ -23,6 +23,10 @@ const empSchema = mongoose.Schema({
     enum: ["HR", "Employee", "Manager", "CEO"],
     default: "Employee",
   },
+  salary: {
+    type: Number,
+    require: true,
+  },
   phoneNumber: {
     type: String,
     require: true,

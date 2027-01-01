@@ -3,13 +3,13 @@ import empModel from "../model/emp.model.js";
 
 const register = async (req, res, next) => {
   try {
-    const { name, email, designtaion, salary, phoneNumber } = req.body;
+    const { name, email, designation, salary, phoneNumber } = req.body;
 
     const newEmployee = new empModel({
       name,
       empID: new Date().getTime(),
       email,
-      designtaion,
+      designation,
       salary,
       phoneNumber,
     });
@@ -31,7 +31,7 @@ const allEmpList = async (req, res, next) => {
     const employee = await empModel.find({});
 
     if (employee.length === 0) {
-      next(new HttpError("no employee data found", 404));
+      return next(new HttpError("no employee data found", 404));
     }
 
     res.status(200).json({
@@ -51,7 +51,7 @@ const getById = async (req, res, next) => {
     const emp = await empModel.findById(id);
 
     if (!emp) {
-      next(new HttpError("emp data not found with this id", 400));
+      return next(new HttpError("emp data not found with this id", 400));
     }
 
     res
@@ -69,7 +69,7 @@ const update = async (req, res, next) => {
     const updateEmp = await empModel.findById(id);
 
     if (!updateEmp) {
-      next(new HttpError("emp not found with this id", 400));
+      return next(new HttpError("emp not found with this id", 400));
     }
 
     const updates = Object.keys(req.body);
@@ -79,7 +79,7 @@ const update = async (req, res, next) => {
     const isValidUpdate = updates.every((u) => allowedFields.includes(u));
 
     if (!isValidUpdate) {
-      next(new HttpError("only allow field can be update", 400));
+      return next(new HttpError("only allow field can be update", 400));
     }
 
     updates.forEach((update) => {
@@ -101,7 +101,7 @@ const deleteEmp = async (req, res, next) => {
     const empDelete = await empModel.findByIdAndDelete(id);
 
     if (!empDelete) {
-      next(new HttpError("failed to delete employee", 404));
+      return next(new HttpError("failed to delete employee", 404));
     }
 
     res.status(200).json({ success: true, message: "employee deleted" });
