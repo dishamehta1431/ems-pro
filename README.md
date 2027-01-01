@@ -1,271 +1,286 @@
-# EMS Pro --- Employee Management System
 
-A clean REST API for managing employee records, built with **Node.js,
-Express.js, MongoDB, Mongoose, and Zod**. EMS Pro supports the core
-employee lifecycle: create, view, update, and delete employee records
-through RESTful endpoints.
+# EMS Pro | Employee Management System
 
-> **Project focus:** a practical backend project demonstrating API
-> routing, request validation, database operations, and centralized
-> error handling.
+A RESTful Employee Management System built using Node.js, Express.js, MongoDB, Mongoose and Zod. This project provides APIs to manage employee records with complete CRUD functionality.
 
-## Features
+## 🚀 Project Overview
 
--   **Register employees** with name, email, designation, salary, and
-    phone number.
--   **List employees** to retrieve all stored employee records.
--   **Find an employee by ID** using the MongoDB document ID.
--   **Update employee details** using a partial `PATCH` request.
--   **Delete employee records** by ID.
--   **Validate request bodies** with Zod before controller logic runs.
--   **Store data in MongoDB** through Mongoose.
--   **Return JSON responses** with success messages and HTTP status
-    codes.
--   **Handle errors centrally** with a custom `HttpError` middleware.
+EMS Pro is a backend application designed to manage employee information efficiently. It allows users to register employees, retrieve employee records, update employee details and delete employee data through REST APIs.
 
-## Technology Stack
+## ✨ Key Features
 
-  Technology   Purpose
-  ------------ --------------------------
-  Node.js      JavaScript runtime
-  Express.js   REST API and routing
-  MongoDB      Database
-  Mongoose     MongoDB object modelling
-  Zod          Request data validation
-  Postman      API testing
+- Employee Registration
+- Get All Employees
+- Get Employee by ID
+- Update Employee Details
+- Delete Employee
+- MongoDB Database Integration
+- Zod Schema Validation
+- Custom Error Handling
+- RESTful API Architecture
+- Postman API Testing
 
-## Project Structure
+## 🛠️ Technologies Used
 
-``` text
+| Technology | Purpose |
+|---|---|
+| Node.js | Backend Runtime |
+| Express.js | Backend Framework |
+| MongoDB | Database |
+| Mongoose | Database Management |
+| Zod | Data Validation |
+| Postman | API Testing |
+| JavaScript | Programming Language |
+
+## 📂 Project Structure
+
+```text
 ems-pro/
+│
 ├── config/
 │   └── connectDB.js
+│
 ├── controller/
 │   └── emp.controller.js
+│
 ├── middleware/
 │   ├── HttpError.js
 │   └── validate.js
+│
 ├── model/
 │   └── emp.model.js
+│
 ├── routes/
 │   └── emp.routes.js
+│
 ├── validation/
 │   └── registerSchema.js
+│
+├── screenshots/
+│   ├── Screenshot 2027-01-01 170617.webp
+│   ├── Screenshot 2027-01-01 170647.webp
+│   ├── Screenshot 2027-01-01 170939.webp
+│   ├── Screenshot 2027-01-01 171016.webp
+│   └── Screenshot 2027-01-01 170558.webp
+│
 ├── .env
 ├── package.json
 └── server.js
 ```
 
-## API Endpoints
+## 🔗 API Endpoints
 
-The examples below assume the server runs locally on port `5000` and the
-employee router is mounted at `/emp`.
+| No. | Method | Endpoint | Description |
+|---|---|---|---|
+| 1 | POST | `/emp/register` | Register new employee |
+| 2 | GET | `/emp/allEmp` | Get all employees |
+| 3 | GET | `/emp/:id` | Get employee by ID |
+| 4 | PATCH | `/emp/:id` | Update employee |
+| 5 | DELETE | `/emp/:id` | Delete employee |
 
-  -----------------------------------------------------------------------
-  Feature           Method            Endpoint          Description
-  ----------------- ----------------- ----------------- -----------------
-  Register employee `POST`            `/emp/register`   Creates a new
-                                                        employee
+---
 
-  Get all employees `GET`             `/emp/allEmp`     Returns the
-                                                        employee list
+# 📸 Postman API Testing & Screenshots
 
-  Get employee by   `GET`             `/emp/:id`        Finds one
-  ID                                                    employee by
-                                                        MongoDB ID
+All five CRUD operations were tested successfully using Postman.
 
-  Update employee   `PATCH`           `/emp/:id`        Updates allowed
-                                                        employee fields
+## 1. Employee Registration API
 
-  Delete employee   `DELETE`          `/emp/:id`        Deletes an
-                                                        employee by
-                                                        MongoDB ID
-  -----------------------------------------------------------------------
+**Method:** POST  
+**Endpoint:** `/emp/register`  
+**Status:** 201 Created
 
-## Request Examples
+### Screenshot
 
-### 1. Register an employee
+![Employee Registration API](screenshots/Screenshot%202027-01-01%20170617.webp)
 
-**POST** `/emp/register`
+### Description
 
-``` json
-{
-  "name": "Anushka Kohli",
-  "empID": "EMP003",
-  "email": "anushka.kohli3@gmail.com",
-  "designation": "Employee",
-  "salary": 20066,
-  "phoneNumber": "9345678906",
-  "isActive": true
-}
+This API is used to register a new employee in the Employee Management System.
+
+- Sends employee details in JSON format.
+- Validates employee information.
+- Saves employee data in MongoDB.
+- Generates an employee ID.
+- Returns a successful response with employee details.
+
+**Response:** Employee added successfully.
+
+---
+
+## 2. Get All Employees API
+
+**Method:** GET  
+**Endpoint:** `/emp/allEmp`  
+**Status:** 200 OK
+
+### Screenshot
+
+![Get All Employees API](screenshots/Screenshot%202027-01-01%20170647.webp)
+
+### Description
+
+This API retrieves all employee records stored in the MongoDB database.
+
+- Fetches all employee records.
+- Displays employee information.
+- Returns the employee list in JSON format.
+- Provides a successful response when employee data is available.
+
+**Response:** Employee data fetched successfully.
+
+---
+
+## 3. Get Employee By ID API
+
+**Method:** GET  
+**Endpoint:** `/emp/:id`  
+**Status:** 200 OK
+
+### Screenshot
+
+![Get Employee By ID API](screenshots/Screenshot%202027-01-01%20170939.webp)
+
+### Description
+
+This API retrieves a specific employee using their unique MongoDB document ID.
+
+- Accepts employee ID as a URL parameter.
+- Searches for the employee in MongoDB.
+- Returns the matching employee details.
+- Handles cases where employee data is not found.
+
+**Response:** Employee data found with this ID.
+
+---
+
+## 4. Update Employee API
+
+**Method:** PATCH  
+**Endpoint:** `/emp/:id`  
+**Status:** 200 OK
+
+### Screenshot
+
+![Update Employee API](screenshots/Screenshot%202027-01-01%20171016.webp)
+
+### Description
+
+This API updates existing employee information using the employee's MongoDB ID.
+
+- Accepts employee ID through URL parameters.
+- Updates specific employee fields.
+- Validates the requested update fields.
+- Saves updated information in MongoDB.
+- Returns the updated employee details.
+
+**Response:** Employee updated successfully.
+
+---
+
+## 5. Delete Employee API
+
+**Method:** DELETE  
+**Endpoint:** `/emp/:id`  
+**Status:** 200 OK
+
+### Screenshot
+
+![Delete Employee API](screenshots/Screenshot%202027-01-01%20170558.webp)
+
+### Description
+
+This API permanently deletes an employee record from the MongoDB database.
+
+- Accepts employee ID through URL parameters.
+- Finds the employee record.
+- Deletes the selected employee.
+- Returns a confirmation message after successful deletion.
+
+**Response:** Employee deleted successfully.
+
+---
+
+## 🧪 API Testing Summary
+
+| API Operation | HTTP Method | Status |
+|---|---|---|
+| Employee Registration | POST | 201 Created |
+| Get All Employees | GET | 200 OK |
+| Get Employee By ID | GET | 200 OK |
+| Update Employee | PATCH | 200 OK |
+| Delete Employee | DELETE | 200 OK |
+
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/dishamehta1431/ems-pro.git
 ```
 
-A successful request returns `201 Created` with a success message and
-the created employee document.
+### 2. Navigate to Project
 
-**Validation notes:** - `name` must contain at least 2 characters. -
-`email` must be a valid email address. - `designation` must be one of
-`HR`, `Employee`, `Manager`, or `CEO`. - `salary` must be a number and
-at least `1000`. - `phoneNumber` must be a 10-digit Indian mobile number
-beginning with 6, 7, 8, or 9. - `empID`, email, and phone number should
-be unique.
-
-### 2. Get all employees
-
-**GET** `/emp/allEmp`
-
-Returns all employee records saved in the database.
-
-### 3. Get employee by ID
-
-**GET** `/emp/:id`
-
-Replace `:id` with the employee's MongoDB `_id`, for example:
-
-``` text
-/emp/6b35f7fa1d6d145929d179e7
+```bash
+cd ems-pro
 ```
 
-### 4. Update an employee
+### 3. Install Dependencies
 
-**PATCH** `/emp/:id`
-
-Example body:
-
-``` json
-{
-  "name": "Viru"
-}
+```bash
+npm install
 ```
 
-The update validation allows the fields `name`, `empID`, `email`,
-`designation`, `salary`, and `phoneNumber`.
+### 4. Configure Environment Variables
 
-### 5. Delete an employee
+Create a `.env` file:
 
-**DELETE** `/emp/:id`
-
-Replace `:id` with the employee's MongoDB `_id`. A successful deletion
-returns a `200 OK` response with the message `employee deleted`.
-
-## Environment Configuration
-
-Create a `.env` file in the project root:
-
-``` env
+```env
 MONGO_URI=your_mongodb_connection_string
 DNS_SERVERS=8.8.8.8,1.1.1.1
 ```
 
-Keep your real database connection string private. Do not commit `.env`
-to GitHub.
+### 5. Start Server
 
-## Installation and Setup
+```bash
+npm start
+```
 
-1.  Clone the repository:
+Or use your configured development script:
 
-    ``` bash
-    git clone https://github.com/dishamehta1431/ems-pro.git
-    ```
+```bash
+npm run dev
+```
 
-2.  Move into the project directory:
+Server URL:
 
-    ``` bash
-    cd ems-pro
-    ```
+```text
+http://localhost:5000
+```
 
-3.  Install dependencies:
+## 🎯 Learning Outcomes
 
-    ``` bash
-    npm install
-    ```
+Through this project, I practised:
 
-4.  Add your MongoDB connection string to `.env`.
+- Building RESTful APIs using Express.js.
+- Performing CRUD operations.
+- Connecting MongoDB with Mongoose.
+- Implementing Zod validation.
+- Creating reusable middleware.
+- Handling API errors.
+- Testing APIs using Postman.
+- Understanding backend application architecture.
 
-5.  Start the server using the script configured in `package.json`. For
-    example, if the project has a `start` script:
+## 👩‍💻 Developer
 
-    ``` bash
-    npm start
-    ```
+**Disha Mehta**
 
-    Or, if it has a `dev` script:
+GitHub: [dishamehta1431](https://github.com/dishamehta1431)
 
-    ``` bash
-    npm run dev
-    ```
+Project Repository: [EMS Pro](https://github.com/dishamehta1431/ems-pro)
 
-6.  The API is configured to listen on:
+---
 
-    ``` text
-    http://localhost:5000
-    ```
+⭐ If you find this project useful, feel free to explore the repository!
 
-## Postman Testing --- Screenshot Guide
-
-The following screenshots document the API tests performed in Postman.
-They show the main CRUD operations and their successful responses.
-
-  -------------------------------------------------------------------------
-  Screenshot                            What it shows
-  ------------------------------------- -----------------------------------
-  `Screenshot 2027-01-01 170558.webp`   **Delete Employee API** --- a
-                                        `DELETE` request using an employee
-                                        MongoDB ID. Postman shows `200 OK`
-                                        and the response message
-                                        `employee deleted`.
-
-  `Screenshot 2027-01-01 170617.webp`   **Register Employee API** --- a
-                                        `POST` request to `/emp/register`
-                                        with JSON employee details. Postman
-                                        shows `201 Created` and
-                                        `employee added successfully`.
-
-  `Screenshot 2027-01-01 170647.webp`   **Get All Employees API** --- a
-                                        `GET` request to `/emp/allEmp`.
-                                        Postman shows `200 OK` and returns
-                                        the employee list.
-
-  `Screenshot 2027-01-01 170939.webp`   **Get Employee by ID API** --- a
-                                        `GET` request with a MongoDB
-                                        document ID. Postman shows `200 OK`
-                                        and returns the matching employee.
-
-  `Screenshot 2027-01-01 171016.webp`   **Update Employee API** --- a
-                                        `PATCH` request that changes the
-                                        employee name to `viru`. Postman
-                                        shows `200 OK` and the updated
-                                        employee data.
-  -------------------------------------------------------------------------
-
-### CRUD test summary
-
-  CRUD operation   Endpoint               Screenshot result
-  ---------------- ---------------------- -------------------
-  Create           `POST /emp/register`   `201 Created`
-  Read all         `GET /emp/allEmp`      `200 OK`
-  Read one         `GET /emp/:id`         `200 OK`
-  Update           `PATCH /emp/:id`       `200 OK`
-  Delete           `DELETE /emp/:id`      `200 OK`
-
-## Learning Outcomes
-
-This project provides hands-on practice with:
-
--   Designing RESTful API endpoints.
--   Connecting an Express application to MongoDB.
--   Creating and using Mongoose schemas and models.
--   Validating incoming data with Zod.
--   Building reusable Express middleware.
--   Handling asynchronous database operations.
--   Testing CRUD APIs with Postman.
-
-## Repository
-
-**GitHub:**
-[dishamehta1431/ems-pro](https://github.com/dishamehta1431/ems-pro)
-
-------------------------------------------------------------------------
-
-**EMS Pro --- Manage employee records through a simple, structured REST
-API.**
+**EMS Pro – Simplifying Employee Management Through REST APIs.**
